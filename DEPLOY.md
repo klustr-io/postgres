@@ -1495,7 +1495,8 @@ PostGIS is included in every new source build and advertised in
 `pg_available_extensions` before activation. Enable it with `CREATE EXTENSION
 postgis` in each target database; `postgis_topology` is also packaged. GEOS, PROJ,
 its coordinate-system database, GeoJSON and vector-tile support are included.
-Raster, SFCGAL and the address standardizer are excluded. PostGIS retains its
+PROJ and SQLite are source-pinned; optional PROJ network downloads and TIFF
+grids are disabled. Raster, SFCGAL and the address standardizer are excluded. PostGIS retains its
 GPL-2.0-or-later license and packaged source receipt. Earlier images require an
 upgrade to this coordinated build to gain these capabilities.
 

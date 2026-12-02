@@ -26,7 +26,8 @@ shutil.copy2(cargo_lock, '/extension-src/postgresql-anonymizer/Cargo.lock')
 PY
 
 cd /extension-src/postgis
-./configure --with-pgconfig="$PG_CONFIG" --without-raster --without-sfcgal \
+./configure --with-pgconfig="$PG_CONFIG" --with-xml2config=/opt/neon-native/bin/xml2-config \
+    --with-projdir=/opt/neon-native --without-raster --without-sfcgal \
     --without-address-standardizer --without-gui
 make -j"$CARGO_BUILD_JOBS"
 make DESTDIR=/extension-install install

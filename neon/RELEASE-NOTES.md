@@ -4,10 +4,17 @@ Every compute image now packages PostGIS 3.6.4 and topology, compiled against
 this checkout's PostgreSQL 18 headers from a SHA-256-pinned upstream archive.
 `pg_available_extensions` advertises `postgis` without startup preloading;
 administrators enable it per database with `CREATE EXTENSION postgis`.
-The runtime includes GEOS, PROJ's coordinate-system database and grids,
+The runtime includes GEOS and PROJ's coordinate-system database,
 GeoJSON parsing and protobuf vector-tile support. Raster, SFCGAL and the
 address standardizer are excluded. Licenses and dependency records remain in
 the image's extension SBOM and file/package inventory.
+
+PROJ 9.9.0 and SQLite 3.54.1 are SHA-256-pinned native builds. Optional PROJ
+network and TIFF-grid support are disabled to avoid the distribution library's
+older networking/image dependency chain. PostGIS also uses the pinned XML
+headers/runtime, and Zstandard is updated to 1.6.0 for CVE-2026-124851. Native
+libraries retain their own SBOM entries and licenses; publication keeps the
+existing critical/high vulnerability gate.
 
 The default image gate checks availability, installation, topology, geometry
 intersection, geography distance, GeoJSON, coordinate transformation, actual

@@ -154,8 +154,8 @@ for role, executable in roles.items():
             if file.is_file():
                 copy(file)
         # PROJ discovers its CRS database and grids at runtime, outside ELF dependencies.
-        assert Path('/usr/share/proj/proj.db').is_file(), 'PostGIS projection database missing'
-        for file in Path('/usr/share/proj').rglob('*'):
+        assert Path('/opt/neon-native/share/proj/proj.db').is_file(), 'PostGIS projection database missing'
+        for file in Path('/opt/neon-native/share/proj').rglob('*'):
             if file.is_file():
                 copy(file)
     while queue:
@@ -207,12 +207,13 @@ for role, executable in roles.items():
 
     native_components = []
     if role in ('compute', 'pageserver'):
-        vendors = {'zlib': 'zlib', 'libxml2': 'xmlsoft', 'libxslt': 'xmlsoft', 'curl': 'haxx'}
+        vendors = {'zlib': 'zlib', 'libxml2': 'xmlsoft', 'libxslt': 'xmlsoft', 'curl': 'haxx',
+                   'zstd': 'facebook', 'sqlite': 'sqlite', 'proj': 'osgeo'}
         for source in native['sources']:
             name, version = source['name'], source['version']
             native_components.append({'type': 'library', 'name': name, 'version': version,
                 'bom-ref': f'native:{name}@{version}', 'purl': f'pkg:generic/{name}@{version}',
-                'cpe': f'cpe:2.3:a:{vendors[name]}:{name}:{version}:*:*:*:*:*:*:*',
+                'cpe': f'cpe:2.3:a:{vendors[name]}:{"zstandard" if name == "zstd" else name}:{version}:*:*:*:*:*:*:*',
                 'hashes': [{'alg': 'SHA-256', 'content': source['sha256']}],
                 'externalReferences': [{'type': 'distribution', 'url': source['url']}]})
     sbom = {'bomFormat': 'CycloneDX', 'specVersion': '1.6', 'version': 1,

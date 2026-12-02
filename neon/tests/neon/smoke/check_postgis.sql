@@ -21,6 +21,10 @@ DO $$DECLARE plan json; BEGIN
                    ST_SetSRID(ST_Point(1,1),4326)) THEN
     RAISE EXCEPTION 'PostGIS GeoJSON parsing failed';
   END IF;
+  IF NOT ST_Equals(ST_GeomFromGML('<gml:Point xmlns:gml="http://www.opengis.net/gml"><gml:coordinates>1,1</gml:coordinates></gml:Point>',4326),
+                   ST_SetSRID(ST_Point(1,1),4326)) THEN
+    RAISE EXCEPTION 'PostGIS GML/XML parsing failed';
+  END IF;
   IF abs(ST_X(ST_Transform(ST_SetSRID(ST_Point(1,1),4326),3857))-111319.490793) > 0.001 THEN
     RAISE EXCEPTION 'PostGIS coordinate transformation or PROJ data unavailable';
   END IF;
