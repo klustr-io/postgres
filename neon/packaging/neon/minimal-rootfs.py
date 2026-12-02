@@ -153,6 +153,11 @@ for role, executable in roles.items():
         for file in Path('/usr/lib/locale/C.utf8').rglob('*'):
             if file.is_file():
                 copy(file)
+        # PROJ discovers its CRS database and grids at runtime, outside ELF dependencies.
+        assert Path('/usr/share/proj/proj.db').is_file(), 'PostGIS projection database missing'
+        for file in Path('/usr/share/proj').rglob('*'):
+            if file.is_file():
+                copy(file)
     while queue:
         file = queue.pop()
         for dependency in dependencies(file):

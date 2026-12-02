@@ -16,7 +16,7 @@ See [best-effort versus durable write-loss risk](BEST_EFFORT_VS_DURABLE.md) for
 cloud failure scenarios, worst cases and probability-model assumptions.
 Customer-owned [enterprise fleets and OIDC](DEPLOY.md#enterprise-fleets-and-oidc)
 add namespace-scoped provisioning, short-lived database logins and zone placement.
-Source builds also package [Anonymizer, DataSketches, vectors, TimescaleDB and BM25](DEPLOY.md#packaged-postgresql-extensions),
+Source builds also package [PostGIS, Anonymizer, DataSketches, vectors, TimescaleDB and BM25](DEPLOY.md#packaged-postgresql-extensions),
 alongside PostgreSQL's built-in full-text search.
 The DOCB 0.2 candidate uses delta-backed storage by default behind ordinary
 `jsonb` columns, preserving application SQL, indexes and driver type identity.

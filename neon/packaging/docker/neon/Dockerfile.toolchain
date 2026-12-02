@@ -6,7 +6,8 @@ RUN sh /usr/local/libexec/neon/install-debian-packages.sh \
     clang libclang-dev cmake pkg-config protobuf-compiler libprotobuf-dev libssl-dev \
     libpq-dev libseccomp-dev liburing-dev liblz4-dev libzstd-dev python3 bison flex \
     libreadline-dev libicu-dev libxml2-dev libxslt1-dev zlib1g-dev libnghttp2-dev \
-    libgcrypt20-dev libipc-run-perl libio-pty-perl
+    libgcrypt20-dev libipc-run-perl libio-pty-perl \
+    libgeos-dev libproj-dev proj-data libjson-c-dev libprotobuf-c-dev protobuf-c-compiler
 ARG BUILD_JOBS=8
 COPY --from=native-inputs / /native-archives/
 COPY neon/packaging/neon/native-dependencies.lock.json /out/qualification/native-dependencies.lock.json

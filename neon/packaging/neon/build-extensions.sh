@@ -25,6 +25,12 @@ assert hashlib.sha256(cargo_lock.read_bytes()).hexdigest() == lock['anonymizer_c
 shutil.copy2(cargo_lock, '/extension-src/postgresql-anonymizer/Cargo.lock')
 PY
 
+cd /extension-src/postgis
+./configure --with-pgconfig="$PG_CONFIG" --without-raster --without-sfcgal \
+    --without-address-standardizer --without-gui
+make -j"$CARGO_BUILD_JOBS"
+make DESTDIR=/extension-install install
+
 make -C /extension-src/pgvector PG_CONFIG="$PG_CONFIG" OPTFLAGS= -j"$CARGO_BUILD_JOBS"
 make -C /extension-src/pgvector PG_CONFIG="$PG_CONFIG" DESTDIR=/extension-install install
 make -C /extension-src/datasketches PG_CONFIG="$PG_CONFIG" BOOST=/usr/include \
@@ -52,10 +58,10 @@ cp data/*.csv data/en_US/fake/*.csv /extension-install/opt/postgres/v18/share/ex
 mkdir -p /extension-qualification/anonymizer
 cp Cargo.lock /extension-qualification/anonymizer/Cargo.lock
 cp /extension-build/extensions.lock.json /extension-qualification/extensions.lock.json
-for name in postgresql-anonymizer datasketches datasketches-cpp pgvector timescaledb pg_textsearch; do
+for name in postgis postgresql-anonymizer datasketches datasketches-cpp pgvector timescaledb pg_textsearch; do
     mkdir -p "/extension-licenses/$name"
     find "/extension-src/$name" -maxdepth 1 -type f \
-        \( -name 'LICENSE*' -o -name 'NOTICE*' -o -name 'COPYRIGHT*' \) \
+        \( -name 'LICENSE*' -o -name 'NOTICE*' -o -name 'COPYRIGHT*' -o -name 'COPYING*' \) \
         -exec cp '{}' "/extension-licenses/$name/" \;
 done
 cp /usr/share/doc/libboost1.74-dev/copyright /extension-licenses/boost-copyright

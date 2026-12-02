@@ -1,3 +1,21 @@
+# PostGIS in the default source build
+
+Every compute image now packages PostGIS 3.6.4 and topology, compiled against
+this checkout's PostgreSQL 18 headers from a SHA-256-pinned upstream archive.
+`pg_available_extensions` advertises `postgis` without startup preloading;
+administrators enable it per database with `CREATE EXTENSION postgis`.
+The runtime includes GEOS, PROJ's coordinate-system database and grids,
+GeoJSON parsing and protobuf vector-tile support. Raster, SFCGAL and the
+address standardizer are excluded. Licenses and dependency records remain in
+the image's extension SBOM and file/package inventory.
+
+The default image gate checks availability, installation, topology, geometry
+intersection, geography distance, GeoJSON, coordinate transformation, actual
+GiST index use, vector tiles and spatial readback after restart. Publication
+still requires the existing PostgreSQL, DOCB, OAuth and security gates.
+Existing deployments need the new coordinated images; older image tags and
+the historical release records below do not acquire PostGIS retroactively.
+
 # DOCB 0.2 JSONB storage and recovery repair - published candidate
 
 Published on 6 November 2026 from `16c31bf0ccbc46870e93b2949d94af037231fd1e` in [GitHub run 42215882461](https://github.com/klustr-io/postgres/actions/runs/42215882461). All seven Linux AMD64 images use `sha-16c31bf0ccbc46870e93b2949d94af037231fd1e`. Independent anonymous manifest/config checks matched every digest, source label, platform and non-root user to the checksum-verified publication receipt.

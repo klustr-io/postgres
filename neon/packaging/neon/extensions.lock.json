@@ -6,6 +6,14 @@
   "timescaledb_build": "APACHE_ONLY",
   "sources": [
     {
+      "name": "postgis",
+      "version": "3.6.4",
+      "archive": "postgis-3.6.4.tar.gz",
+      "url": "https://download.osgeo.org/postgis/source/postgis-3.6.4.tar.gz",
+      "sha256": "ed8dc6679f1e06f7b113592b04cde2a7e00f1b1e681294c8ca2204058990cec6",
+      "license": "GPL-2.0-or-later"
+    },
+    {
       "name": "postgresql-anonymizer",
       "version": "3.3.2",
       "archive": "postgresql-anonymizer-3.3.2.tar",

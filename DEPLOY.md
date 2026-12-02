@@ -1478,6 +1478,7 @@ Apply the updated database CRD as well; an older CRD can prune `preloadLibraries
 
 | Capability | Extension / version | Startup library |
 |---|---|---|
+| Spatial geometry/geography, coordinate transforms, GiST indexes and topology | [PostGIS](https://postgis.net/docs/manual-3.6/) `postgis`, `postgis_topology` 3.6.4 | None |
 | Data masking | [PostgreSQL Anonymizer](https://postgresql-anonymizer.readthedocs.io/en/stable/) `anon` 3.3.2 | `anon` |
 | Approximate distinct counts, quantiles and sketches | [Apache DataSketches](https://github.com/apache/datasketches-postgresql) `datasketches` 1.7.0, C++ core 5.2.0 | None |
 | Exact, HNSW and IVFFlat vector search | [pgvector](https://github.com/pgvector/pgvector) `vector` 0.8.7 | None |
@@ -1485,10 +1486,18 @@ Apply the updated database CRD as well; an older CRD can prune `preloadLibraries
 | BM25 ranked full-text search | [pg_textsearch](https://github.com/timescale/pg_textsearch) 1.5.1 | `pg_textsearch` |
 | PostgreSQL full-text search | Built-in `tsvector`, `tsquery`, GIN and ranking | None |
 
-DataSketches and pgvector do not need startup preloading. Their binaries are
+PostGIS, DataSketches and pgvector do not need startup preloading. Their binaries are
 already installed; `CREATE EXTENSION` enables their SQL objects in each target
 database, and PostgreSQL loads the library when used. Leaving them out of
 `preloadLibraries` does not omit them from the image or disable their features.
+
+PostGIS is included in every new source build and advertised in
+`pg_available_extensions` before activation. Enable it with `CREATE EXTENSION
+postgis` in each target database; `postgis_topology` is also packaged. GEOS, PROJ,
+its coordinate-system database, GeoJSON and vector-tile support are included.
+Raster, SFCGAL and the address standardizer are excluded. PostGIS retains its
+GPL-2.0-or-later license and packaged source receipt. Earlier images require an
+upgrade to this coordinated build to gain these capabilities.
 
 TimescaleDB is built with `APACHE_ONLY=ON` and telemetry disabled. Its
 Timescale-Licensed components are excluded: columnstore/compression, continuous
@@ -1531,6 +1540,8 @@ CREATE EXTENSION anon;
 SELECT anon.init();  -- initialize the packaged faking datasets
 CREATE EXTENSION datasketches;
 CREATE EXTENSION vector;
+CREATE EXTENSION postgis;
+CREATE EXTENSION postgis_topology;
 CREATE EXTENSION timescaledb;
 CREATE EXTENSION pg_textsearch;
 ```

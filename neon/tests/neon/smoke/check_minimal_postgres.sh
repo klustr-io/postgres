@@ -6,6 +6,7 @@ start() {
 }
 start
 trap 'pg_ctl -D /tmp/minimal-pg -m immediate -w stop >/dev/null 2>&1 || true' EXIT
+psql -h /tmp -d postgres -v ON_ERROR_STOP=1 -f /smoke/check_postgis.sql
 psql -h /tmp -d postgres -v ON_ERROR_STOP=1 <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 CREATE EXTENSION docb;
@@ -105,9 +106,10 @@ SQL
 test "$(psql -h /tmp -U masked_reader -d postgres -Atqc 'SELECT email FROM masked_people')" = hidden
 pg_ctl -D /tmp/minimal-pg -m fast -w stop
 start
+test "$(psql -h /tmp -d postgres -Atqc "SELECT count(*) FROM postgis_runtime_probe WHERE ST_Intersects(location,ST_MakeEnvelope(0,0,2,2,4326)) AND ST_SRID(ST_Transform(location,3857))=3857")" = 1000
 test "$(psql -h /tmp -U masked_reader -d postgres -Atqc 'SELECT email FROM masked_people')" = hidden
 test "$(psql -h /tmp -d postgres -Atqc "SET enable_seqscan=off; SELECT id FROM search_documents ORDER BY content <@> 'database' LIMIT 1")" = 1
 test "$(psql -h /tmp -d postgres -Atqc "SET enable_seqscan=off; SELECT id FROM embeddings ORDER BY embedding <-> '[3,0,0]' LIMIT 1")" = 3
 pg_ctl -D /tmp/minimal-pg -m fast -w stop
 trap - EXIT
-echo 'PASS minimal image: non-root Neon, masking, sketches, FTS, BM25, HNSW/IVFFlat, hypertables, crypto, XML/XSLT and restart'
+echo 'PASS minimal image: non-root Neon, PostGIS/PROJ/GiST/topology, masking, sketches, FTS, BM25, HNSW/IVFFlat, hypertables, crypto, XML/XSLT and restart'
